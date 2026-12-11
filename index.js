@@ -11,10 +11,11 @@ function newFart(url) {
     return fart;
 }
 
-const regularFart = newFart("fart-83471-fixed-regular.flac");
-const critFart    = newFart("fart-4-228244-fixed-crit.flac");
-const bigoneFart  = newFart("fart-paulstretched.flac");
-const evilFart    = newFart("fart-paulstretched-evil.flac");
+const regularFart   = newFart("fart-83471-fixed-regular.flac");
+const critFart      = newFart("fart-4-228244-fixed-crit.flac");
+const bigoneFart    = newFart("fart-paulstretched.flac");
+const evilFart      = newFart("fart-paulstretched-evil.flac");
+const explosiveFart = newFart("fart-reverb-britches-explosion.flac");
 
 function randomPlaybackRate(min = 0.97, max = 1.03) {
     return Math.random() * (max - min) + min;
@@ -69,6 +70,22 @@ const eventsTable = [
             clickMeText.innerText = `Oh, you're into that...`;
             popupText.style.visibility = "visible";
             playFart(regularFart, true);
+        },
+    },
+    {
+        onCount: 7,
+        action: () => {
+            clickMe.disabled = true;
+            clickMeText.innerText = `A size 10 on the Ripter scale!`;
+            playFart(explosiveFart);
+            critImg.animate([
+                { opacity: 0 },
+                { opacity: 1 },
+                { opacity: 0 }
+            ], {
+                duration: 1000,
+                fill: "forwards"
+            });
         },
     },
     {
