@@ -75,17 +75,18 @@ const eventsTable = [
     {
         onCount: 7,
         action: () => {
-            clickMe.disabled = true;
+            setTimeout(() => {
+                critImg.animate([
+                    { opacity: 0 },
+                    { opacity: 1 },
+                    { opacity: 0 }
+                ], {
+                    duration: 1000,
+                    fill: "forwards"
+                });
+            }, 3000);
             clickMeText.innerText = `A size 10 on the Ripter scale!`;
             playFart(explosiveFart);
-            critImg.animate([
-                { opacity: 0 },
-                { opacity: 1 },
-                { opacity: 0 }
-            ], {
-                duration: 1000,
-                fill: "forwards"
-            });
         },
     },
     {
